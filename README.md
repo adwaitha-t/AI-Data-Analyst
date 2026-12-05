@@ -1,79 +1,149 @@
-# AI-Data-Analyst
-AI Data Analyst Dashboard — Developed an AI-powered Streamlit application that enables natural-language data analysis by converting user queries into SQL using an LLM and executing them with DuckDB. Supports CSV/Excel datasets with automated preprocessing and interactive result visualization.
+# AI Data Analyzer 🤖📊
 
-# AI Data Analyst Dashboard
+An AI-powered data analysis application that allows users to upload datasets, ask questions in natural language, generate SQL queries, visualize results, and receive AI-driven insights.
 
-An AI-powered data analysis application that enables users to analyze CSV and Excel datasets using natural language. The application uses an LLM to convert user questions into SQL queries, executes them with DuckDB, and presents results through an interactive Streamlit dashboard.
+Built using **Python, Streamlit, Google Gemini, DuckDB, Pandas, Plotly, and LangGraph**.
 
-## Key Features
+## 🚀 Project Overview
 
-* Upload and analyze CSV and Excel datasets
-* Automatic data type detection and preprocessing
-* Natural language to SQL query generation using an LLM
-* Fast SQL execution with DuckDB
-* Interactive dataset preview and query results
-* No SQL or programming knowledge required
+AI Data Analyzer simplifies data analysis by allowing users to interact with their datasets using natural language instead of manually writing SQL queries or performing complex operations.
 
-## Workflow
+The application uses Google's Gemini API to understand user questions and generate SQL queries. DuckDB executes the generated queries, Plotly creates visualizations, and LangGraph orchestrates the AI agent workflow, including SQL error correction.
 
-```text
-Dataset Upload
-      ↓
-Data Preprocessing
-      ↓
-DuckDB Table
-      ↓
-Natural Language Query
-      ↓
-LLM → SQL Generation
-      ↓
-DuckDB Execution
-      ↓
-Results & Insights
-```
+## ✨ Key Features
 
-## Tech Stack
+- **Dataset Upload:** Upload CSV and Excel files for analysis.
+- **Automated Data Profiling:** Explore dataset dimensions, missing values, duplicate records, data types, and descriptive statistics.
+- **Data Cleaning:** Handle missing values and remove duplicate records.
+- **Natural Language to SQL:** Convert user questions into SQL queries using Google Gemini.
+- **SQL Query Execution:** Execute generated SQL queries using DuckDB.
+- **AI-Powered Insights:** Generate meaningful findings and analytical summaries from query results.
+- **Automatic Visualization:** Create interactive visualizations using Plotly.
+- **Agentic Workflow:** Use LangGraph to coordinate SQL generation, execution, error detection, and query correction.
 
-* **Language:** Python
-* **AI:** OpenAI API / LLM
-* **Data:** Pandas, DuckDB
-* **Frontend:** Streamlit
-* **Query Language:** SQL
+## 🛠️ Tech Stack
 
-## Example Queries
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Streamlit | Interactive web application |
+| Google Gemini API | Natural language understanding and AI insights |
+| Pandas | Data manipulation and analysis |
+| DuckDB | SQL query execution |
+| Plotly | Interactive data visualization |
+| LangGraph | AI agent workflow orchestration |
+| Python-dotenv | Environment variable management |
+
+## 🏗️ Project Architecture
 
 ```text
-What is the average revenue per region?
-Which product category has the highest sales?
-Show the top 5 customers by revenue.
-How many transactions occurred each month?
+AI-Data-Analyzer/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+├── data/
+│
+└── tools/
+    ├── data_cleaning.py
+    ├── ai_engine.py
+    ├── sql_engine.py
+    ├── visualization.py
+    └── agent.py
 ```
 
-## Installation
+### Workflow
+
+1. User uploads a CSV or Excel dataset.
+2. Pandas processes and profiles the uploaded data.
+3. User enters a question in natural language.
+4. Gemini generates an SQL query based on the dataset schema.
+5. LangGraph manages the agent workflow.
+6. DuckDB executes the generated SQL query.
+7. If execution fails, the agent attempts to repair the SQL query.
+8. Plotly generates visualizations from the query results.
+9. Gemini provides analytical insights.
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/ai-data-analyst-dashboard.git
-cd ai-data-analyst-dashboard
+git clone https://github.com/adwaitha-t/AI-Data-Analyst.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd AI-Data-Analyst
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+### 4. Install dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-Add your OpenAI API key through the Streamlit interface and run:
+### 5. Configure the Gemini API key
 
-```bash
-streamlit run ai_data_analyst_dashboard.py
+Create a `.env` file in the project root directory:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
 ```
 
-## Future Improvements
+Get your API key from [Google AI Studio](https://aistudio.google.com/).
 
-* Automatic chart generation
-* Multi-file dataset analysis
-* Advanced data visualization
-* Larger dataset support
-* Vector database integration
-* AI agent and tool-calling capabilities
+**Important:** Never upload your `.env` file or expose your API key publicly.
 
-## Author
+### 6. Run the application
+
+```bash
+streamlit run app.py
+```
+
+The application will open in your browser.
+
+## 💡 Example Questions
+
+After uploading a dataset, try asking:
+
+- Show the top 5 products by sales.
+- Calculate total sales by category.
+- Find the average quantity sold.
+- Identify the highest revenue-generating product.
+- Show the distribution of sales across categories.
+
+## 🔮 Future Improvements
+
+- Conversation memory for contextual follow-up questions.
+- Support for additional database connections.
+- Advanced visualization recommendations.
+- Export analytical reports.
+- More sophisticated multi-agent analysis workflows.
+
+## 👩‍💻 Author
 
 **Adwaitha T**
 
-AI and Data Analytics Enthusiast
+Ceramic Engineering Undergraduate | NIT Rourkela
+
+GitHub: [@adwaitha-t](https://github.com/adwaitha-t)
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
